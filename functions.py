@@ -52,11 +52,11 @@ def exchange_yuer(yuor,cards):
         
     
 def exchange_ompuetr(compuetr,cards):
-    if v.exchange_ompuetr_fluah(compuetr,cards):
+    if v.exchange_ompuetr_fluah(compuetr):
        return compuetr
     chk_lisit=[]
     compuetr_1=sorted(compuetr, key= lambda p: (p["value"]))
-    print(f" The hand you got 1: {compuetr [0]["shapes"],compuetr [0]["presentation"]} 2: {compuetr [1]["shapes"],compuetr [1]["presentation"]},  3:{compuetr [2]["shapes"],compuetr [2]["presentation"]},  4:{compuetr [3]["shapes"],compuetr [3]["presentation"]},     5:{compuetr [4]["shapes"],compuetr [4]["presentation"]}")
+    # print(f" The hand you got 1: {compuetr [0]["shapes"],compuetr [0]["presentation"]} 2: {compuetr [1]["shapes"],compuetr [1]["presentation"]},  3:{compuetr [2]["shapes"],compuetr [2]["presentation"]},  4:{compuetr [3]["shapes"],compuetr [3]["presentation"]},     5:{compuetr [4]["shapes"],compuetr [4]["presentation"]}")
 
     for i in range(4):
         
@@ -73,10 +73,45 @@ def exchange_ompuetr(compuetr,cards):
             
     
     
-def victory_check():
-    pass
-           
- 
+def victory_check(compuetr_1,yuor):
+    compuetr_11,numbr_compuetr=v.couple_check(compuetr_1)
+    yuor_1,numbr_yuor=v.couple_check(yuor)
+    
+    if compuetr_11>yuor_1:
         
+        return "compuetr"
+    elif compuetr_11< yuor_1:
+        
+        return "yuor"
+    elif compuetr_11==0 and yuor_1 ==0:
+        if numbr_compuetr>numbr_yuor:
+             return "compuetr"
+        if numbr_compuetr<numbr_yuor:
+             return "yuor"
+        if numbr_compuetr==numbr_yuor:
+            o=v.high_card(compuetr_1,yuor)
+            return o
     
+
+           
+def victory_announcement(victory,total_compuetr,total_your):
+    if victory=="compuetr" :
+        print("The winner: compuetr")
+        if total_compuetr>5:
+             print("Computer won most rounds, game over.")
+             return False
+        elif total_compuetr<6:
+            print(f"It's up to the computer {total_compuetr+1} to win games.")
+            
+            return "compuetr"
     
+    if victory=="yuor":
+        
+        print("The winner:  yuor")
+        if total_your>5:
+             print("yuor won most rounds, game over.")
+             return False
+        elif total_your<6:
+            print(f"It's up to the your {total_your+1} to win games.")
+            
+            return "yuor"
