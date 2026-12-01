@@ -43,7 +43,11 @@ def exchange_yuer(yuor,cards):
                     yuor.append(cards.pop(0))
                 if len (yuor)<6:
                     yuor.append(cards.pop(0))
-                print(f" The new hand: {yuor[0]["shapes"],yuor[0]["presentation"]} 2: {yuor[1]["shapes"],yuor[1]["presentation"]},  3:{yuor[2]["shapes"],yuor[2]["presentation"]},  4:{yuor[3]["shapes"],yuor[3]["presentation"]},     5:{yuor[4]["shapes"],yuor[4]["presentation"]}")
+                print(f""" The new hand: 1:{yuor[0]["shapes"],yuor[0]["presentation"]}
+                      2: {yuor[1]["shapes"],yuor[1]["presentation"]}, 
+                      3:{yuor[2]["shapes"],yuor[2]["presentation"]},
+                      4:{yuor[3]["shapes"],yuor[3]["presentation"]},
+                      5:{yuor[4]["shapes"],yuor[4]["presentation"]}""")
                 return yuor
         except:
             continue     
@@ -68,7 +72,11 @@ def exchange_ompuetr(compuetr,cards):
         compuetr_1.append(cards.pop(0))
     if len (compuetr_1)<6:
         compuetr_1.append(cards.pop(0))
-    print(f" The hand you got 1: {compuetr_1 [0]["shapes"],compuetr_1 [0]["presentation"]} 2: {compuetr_1 [1]["shapes"],compuetr_1 [1]["presentation"]},  3:{compuetr_1 [2]["shapes"],compuetr_1 [2]["presentation"]},  4:{compuetr_1 [3]["shapes"],compuetr_1 [3]["presentation"]},     5:{compuetr_1 [4]["shapes"],compuetr_1 [4]["presentation"]}")
+    print(f""" The hand you got : 1: {compuetr_1 [0]["shapes"],compuetr_1 [0]["presentation"]}
+          2: {compuetr_1 [1]["shapes"],compuetr_1 [1]["presentation"]},
+          3:{compuetr_1 [2]["shapes"],compuetr_1 [2]["presentation"]},
+          4:{compuetr_1 [3]["shapes"],compuetr_1 [3]["presentation"]},
+          5:{compuetr_1 [4]["shapes"],compuetr_1 [4]["presentation"]}""")
     return compuetr_1 
             
     
